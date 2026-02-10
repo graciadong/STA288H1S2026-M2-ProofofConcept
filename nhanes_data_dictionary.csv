@@ -1,0 +1,22 @@
+﻿Variable,Description
+Age,Age in years at screening. All responses of participants aged 80 years and older are coded as 80.
+Gender,"Though the original dataset named this column ""gender"", it refers to the biological Sex of the participant (i.e. Male or Female)."
+Ethnicity,"Race-ethnicity: 1 = Mexican American, 2 = Other Hispanic, 3 = non-Hispanic white, 4 = non-Hispanic black, 6 = non-Hispanic Asian, 7 = other non-Hispanic races"
+Citizenship,Citizenship status: 1 = Citizen by birth or naturalization
+Education_20,Education level in adults 20 YEARS - 150 YEARS
+Marital_status ,"Marital status, in both males and females 20 YEARS - 150 YEARS"
+Household_size ,Total number of people in the Household
+Annual_income,Annual household income
+Height,Self-reported height (inches)
+Weight,Self-reported weight (pounds)
+Health_insurance,Covered by health insurance
+Private_insurance,Covered by private insurance
+Cancer,Ever had cancer or malignancy
+Heart_attack,Ever had heart attack
+Stroke,Ever had stroke
+Inc_exercise,Currently increasing exercise
+Dec_salt,Currently reducing salt in diet
+Dec_fat,Currently reducing fat in diet
+Sedentary_min,Minutes sedentary activity per day
+LDL_Cholesterol,LDL Cholesterol in mg/dL
+Triglyceride,Triglyceride in mg/dL

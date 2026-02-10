@@ -1,0 +1,278 @@
+---
+title: 'STA288 Module 2 Assignment'
+author: 'STA288 Teaching Team'
+date: "2025-01-27"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+# Instruction
+
+Welcome to STA288 Module 2 Assignment! In this assignment, you will use the 
+`nhanes_data` data to conduct
+
+- sampling
+- summary statistics
+- boostrapping
+- test statistics
+
+For questions with `variable_name = NULL`, simply replace `NULL` with your answer.
+Some questions require you to round the numerical answer to x decimal points, 
+please use `round()` to do so. 
+
+For multiple choice question, you will be given 
+a vector of options, such as `variable_name = c("A", "B", "C")`, please only leave
+the correct options in the vector. For instance, if you think both A and B are true, 
+leave it as `variable_name = c("A", "B")`. In questions where you are required to
+provide the best option or a single answer, either `variable_name = c("A")` or 
+`variable_name = "A"` will do.
+
+When you see `...`, please replace them with your codes.
+
+Please do not remove any variables (and code chunks) or change the predefined 
+variable names, they will be auto-tested and may affect the final results if 
+altered.
+
+Enjoy!
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(readr)
+library(tidyverse)
+library(ggplot2)
+library(knitr)
+
+nhanes_data<-read_csv("nhanes_subset.csv")
+```
+
+Click run on the above code chunk, the dataset `nhanes_data` will be loaded for you.
+
+More information about each variable in the data dictionary below. 
+
+```{r, echo=FALSE, message=FALSE}
+library(knitr)
+data_dict<-read_csv("nhanes_data_dictionary.csv")
+```
+
+```{r, echo=FALSE}
+kable(data_dict, caption="Source: <https://wwwn.cdc.gov/Nchs/Nhanes/>") 
+
+```
+
+## Question 1
+
+There are 6 types of marital status in `nhanes_data`,
+"Never married","Married","Divorced","Separated","Living with partner", and "Widowed".
+Suppose that we know that, in the population,
+
+- 10% never married
+- 35% are married
+- 15% divorced
+- 10% separated
+- 20% living with partner
+- 10% widowed
+
+Using `sample()`, generate a random sample of size 50 showing marital status levels, each following the 
+proportion listed above. Your expected outcome `q1a_random_sample` should be something
+like this `c("Never married", "Divorced","Separated", .... )`.
+Set seed as 288 and store your sample in `q1a_random_sample`.
+
+```{r}
+set.seed() # Set the seed as 288 here
+
+marital_status_levels <- c("Never married","Married","Divorced","Separated","Living with partner", "Widowed") # do NOT edit
+marital_status_p <- c(...) # Replace ... with the marital status proportions
+
+# Hint: sample(marital_status_vec, replace = ..., p = marital_status_p)
+q1a_random_sample <- NULL # Replace NULL with your sample
+```
+
+What is the sample proportion of observations in `q1a_random_sample` that belongs to "Married"? Round your answer to 2 decimal points.
+```{r}
+# Hint: mean(q1a_random_sample == "...")
+# Remember to round your answer with round()
+q1b_sample_mean = NULL #  Replace NULL with your answer here, e.g. q1b_sample_mean = 14.56
+```
+
+## Question 2
+
+Let’s estimate the prevalence of cancer in females based on these data. 
+
+From `nhanes_data`, filter to include only the female observations and
+exclude all observations with missing value in `Triglyceride`. Save the cleaned data
+under `nhanes_females_cancer`.
+
+```{r}
+nhanes_females_cancer <- nhanes_data %>% 
+                              filter(... , !is.na(...)) # Replace ... with your codes
+```
+
+What is the proportion of females in `nhanes_females_cancer` who have had a cancer?
+Round your answer to 2 decimal points.
+```{r}
+# Hint: nhanes_females_cancer %>% 
+#                     summarise(mean(... == ...))
+
+q2b_sample_prop = NULL # Replace NULL with your answer here, e.g. q2b_sample_prop = 14.56
+```
+
+Now, we will estimate the sampling distribution of the proportion of females with cancer 
+based on the cleaned data we have using *bootstrapping*.
+
+Fill in the bootrapping sample size in `n_q2c` and choose the best number of bootstrap samples in `reps_2c`. 
+Determine if we sample with replacement or not in the boostrapping procedure using `bootstrap_sample_replacement` boolean indicator.We have initialized a vector `boot_props` for you to store the bootstrap proportion. Next, finish the code to conduct the bootrapping procedure, store each boostrap statistic into `boot_props`, round the values to 5 decimal points. 
+
+```{r}
+set.seed(288) # do NOT edit
+
+n_q2c <- NULL # Boostrap sample size, e.g. n_q2c <- 5
+reps_2c <- c(1, 10, 100, 1000) # Number of bootstrap samples: choose the best value, e.g. reps_2c <- 1
+bootstrap_sample_replacement <- TRUE/FALSE # Choose one of the option, e.g. bootstrap_sample_replacement <- TRUE
+
+boot_props<-vector("numeric",reps_2c)  # initialize vector for bootstrap statistics, do not edit
+
+# Hint: Refer to the nhanes_males_stroke example in "Estimating Sampling Distributions"
+# Bootstrapping procedure
+for(i in 1:reps_2c){
+  
+  # Conduct bootrapping
+  boot_stat<- nhanes_females_cancer %>%
+                    sample_n(size= n_q2c , replace = bootstrap_sample_replacement) %>% 
+                    summarise(prop_cancer = ...) # Replace ... with your code
+
+  # Replace ... with your code to store bootstrap sample
+  boot_props[i]<- ...
+}
+```
+
+```{r}
+# convert to data frame for 'ggplot', do NOT edit
+boot_props <- data_frame(p_cancer = boot_props) 
+```
+
+You have created some bootstrap samples of proportion of females who had a cancer, which is stored under `boot_props` (as a data frame). What is the mean of the bootstrap samples of the proportion of females who had a cancer? Round your answer to 3 decimal points.
+
+```{r}
+# Hint: mean(DATAFRAME$VARIABLE)
+q2e_boot_mean <- NULL # Replace NULL with your answer here, e.g. q2e_boot_mean = 14.567
+```
+
+## Question 3
+
+Using the bootstrapped samples `boot_props` above, construct a *95% Percentile Bootstrap Confidence Interval* to estimate the proportion of females who had a cancer. First, compute the lower and upper bounds of the confidence interval using `quantile()`. Then, round them to 2 decimal points. Store the bounds as a vector in `limits_q3` (i.e., the first element is the lower bound and the second element is the upper bound).
+
+```{r}
+# 95% quantile of bootstrapped statistics
+# Replace lower_bound and upper_bound with values rounded to 2 dp
+# Hint: Refer to line 17 in "(Percentile) Bootstrap Confidence Intervals for a Parameter" code chunk
+# e.g. limits_q3 <- c(2.34, 5.67)
+limits_q3 <- c(lower_bound, upper_bound)
+```
+
+## Question 4
+
+Earlier, we estimated the prevalence of cancer $p_{female}$ in females based on these data using a bootstrap confidence interval. Suppose we’d like to compare the prevalence of cancer for males and females.
+
+Which of the followings is the correct hypothesis statements? (Choose one option only)
+
+- A. $H_0 \colon p_{female} = 0.5$ vs $H_a \colon p_{female} \neq 0.5$
+- B. $H_0 \colon p_{female} = p_{male}$ vs $H_a \colon p_{female} \neq p_{male}$
+- C. $H_0 \colon p_{female} \neq p_{male}$ vs $H_a \colon p_{female} = p_{male}$  
+- D. $H_0 \colon p_{female} > p_{male}$ vs $H_a \colon p_{female} < p_{male}$
+- E. $H_0 \colon p_{female} = p_{male}$ vs $H_a \colon p_{female} > p_{male}$
+
+```{r}
+q4a_hyp <- c("A","B","C","D","E") # Choose the best option, e.g. q4a_hyp <- "A"
+```
+
+We have cleaned the data, saved under `nhanes_MF_cancer`, for you which excluded all observations with missing gender and cancer status. Additionally, we created a "Sex" variable to encode gender (observation with gender 1 is set as male, female otherwise). The table below shows you the number of observation in each group.
+
+```{r}
+# do NOT edit this code chunk
+# remove NAs and create Sex variable - "Male" & "Female"
+nhanes_MF_cancer<- nhanes_data %>%
+  filter(!is.na(Gender), !is.na(Cancer)) %>%
+  mutate(Sex=ifelse(Gender == 1,"Male","Female"))
+
+table(nhanes_MF_cancer$Sex, nhanes_MF_cancer$Cancer)
+```
+
+Complete the code for `p_hats` to summarize $\hat p_{female}$ and $\hat p_{male}$.
+
+Compute the test statistics and store it as numeric values in `test_stat`, round it to 5 decimal points.
+
+```{r}
+p_hats<-nhanes_MF_cancer %>%
+            group_by(Sex) %>%
+            # Hint: Refer to STEP 2 in "Randomization test to compare two proportions"
+            summarise(...) # Complete the code here, replace ... with your code
+
+test_stat_4b <- NULL # Replace NULL with your answer here, e.g. test_stat_4b = 14.56789
+```
+
+Choose the best number of simulations from `reps_4c`. 
+We have initialized a vector `sim_stats` for you to store the simulated statistics. 
+Next, conduct the simulation procedure to extract simulated statistics, store each 
+simulated statistic into `sim_stats`, round the values to 5 decimal points. 
+
+```{r}
+set.seed(288) # do NOT edit
+
+reps_4c <- c(5, 10, 100, 1000) # Number of bootstrap samples: choose the best value, e.g. reps_4c <- 5
+sim_stats <-vector("numeric", length=reps_4c) # initialize vector, do NOT edit
+
+# Hint: Refer to STEP 3 in "Randomization test to compare two proportions"
+for (i in 1:reps_4c) {
+  
+  # Shuffle Sex across individuals, replace ... with your code
+  # Hint: Refer to line 7-8 in STEP 3 code chunk
+  sim <- ...
+  
+  # Determine sample proportions for simulated data
+  sim_p_hats <- sim %>%
+    group_by(Sex) %>%
+    # Hint: Refer to line 13 in STEP 3 code chunk
+    summarise(p_cancer = ...) # Replace ... with your code
+
+  # Compute test stat, replace ... with your code
+  # Hint: Refer to line 16 in STEP 3 code chunk
+  sim_stats[i]<- ...
+}
+
+# Convert to data frame, do NOT edit
+diff_p_cancer<-data_frame(diff=sim_stats) 
+```
+
+Report your estimated p-value (round to 5 demical points) in `p_value_q4d`.
+Recall that your test statistic is stored under `test_stat_4b`.
+```{r}
+# Hint: diff_p_cancer %>% 
+#             summarise(n=n(), p_value = mean(...))
+
+p_value_q4d <- NULL # Replace NULL with your answer here, e.g. p_value_q4d = 14.56789
+```
+
+Which of the following options is the most appropriate conclusion on $H_0$ based on the estimated p-value?
+```{r}
+# Choose the best option, e.g. conclusion_q4e <- "Reject"
+conclusion_q4e <- c("Reject","Do not reject","Neither of the options") 
+```
+
+## Extra
+[Q2d] Using `ggplot`, produce a histogram to visualize your bootstrap sampling distribution.
+Remember to give meaningful axis labels and title to the plot.
+
+```{r}
+# Histogram of bootstrapped values
+# Replace ... with codes to generate appropriate plot
+boot_plot_2d <- ggplot(aes(x = boot_props)) + ...
+```
+
+[Q4c]
+```{r}
+boot_plot_4c <-diff_p_cancer %>% ggplot(aes(x=diff)) +
+                ...
+```
+
