@@ -245,7 +245,7 @@ for (i in 1:reps_4c) {
 diff_p_cancer<-data_frame(diff=sim_stats) 
 ```
 
-Report your estimated p-value (round to 5 demical points) in `p_value_q4d`.
+Report your estimated p-value (round to 5 decimal points) in `p_value_q4d`.
 Recall that your test statistic is stored under `test_stat_4b`.
 ```{r}
 # Hint: diff_p_cancer %>% 
@@ -259,20 +259,3 @@ Which of the following options is the most appropriate conclusion on $H_0$ based
 # Choose the best option, e.g. conclusion_q4e <- "Reject"
 conclusion_q4e <- c("Reject","Do not reject","Neither of the options") 
 ```
-
-## Extra
-[Q2d] Using `ggplot`, produce a histogram to visualize your bootstrap sampling distribution.
-Remember to give meaningful axis labels and title to the plot.
-
-```{r}
-# Histogram of bootstrapped values
-# Replace ... with codes to generate appropriate plot
-boot_plot_2d <- ggplot(aes(x = boot_props)) + ...
-```
-
-[Q4c]
-```{r}
-boot_plot_4c <-diff_p_cancer %>% ggplot(aes(x=diff)) +
-                ...
-```
-
