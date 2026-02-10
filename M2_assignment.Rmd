@@ -80,7 +80,7 @@ like this `c("Never married", "Divorced","Separated", .... )`.
 Set seed as 288 and store your sample in `q1a_random_sample`.
 
 ```{r}
-set.seed() # Set the seed as 288 here
+set.seed(288) #DO NOT EDIT
 
 marital_status_levels <- c("Never married","Married","Divorced","Separated","Living with partner", "Widowed") # do NOT edit
 marital_status_p <- c(...) # Replace ... with the marital status proportions
@@ -125,7 +125,7 @@ Fill in the bootrapping sample size in `n_q2c` and choose the best number of boo
 Determine if we sample with replacement or not in the boostrapping procedure using `bootstrap_sample_replacement` boolean indicator.We have initialized a vector `boot_props` for you to store the bootstrap proportion. Next, finish the code to conduct the bootrapping procedure, store each boostrap statistic into `boot_props`, round the values to 5 decimal points. 
 
 ```{r}
-set.seed(288) # do NOT edit
+set.seed(288) #DO NOT EDIT
 
 n_q2c <- NULL # Boostrap sample size, e.g. n_q2c <- 5
 reps_2c <- c(1, 10, 100, 1000) # Number of bootstrap samples: choose the best value, e.g. reps_2c <- 1
